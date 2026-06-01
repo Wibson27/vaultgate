@@ -1,0 +1,21 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      VAULTGATE_PORT: "8080"
+      VAULTGATE_DOWNSTREAM_URL: "http://downstream:9090"
+      VAULTGATE_JWT_SECRET: "change-me-in-production"
+      VAULTGATE_RATE_LIMIT_RPS: "10"
+      VAULTGATE_RATE_LIMIT_BURST: "20"
+    depends_on:
+      - downstream
+
+  # Sample downstream service for testing the gateway.
+  # In production, this would be your actual backend services.
+  downstream:
+    image: hashicorp/http-echo:latest
+    command: ["-listen=:9090", "-text={\"service\":\"downstream\",\"status\":\"ok\"}"]
+    expose:
+      - "9090"

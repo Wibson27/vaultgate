@@ -1,0 +1,7 @@
+routes:
+  - prefix: "/api/users"
+    target: "http://localhost:9091"
+  - prefix: "/api/orders"
+    target: "http://localhost:9092"
+  - prefix: "/"
+    target: "http://localhost:9090"
